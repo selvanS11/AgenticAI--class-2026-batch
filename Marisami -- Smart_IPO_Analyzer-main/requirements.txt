@@ -1,0 +1,10 @@
+langchain
+langchain-community
+langchain-openai
+langchain-text-splitters
+langgraph
+pymongo
+pypdf
+python-dotenv
+tavily-python
+streamlit

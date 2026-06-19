@@ -1,0 +1,18 @@
+version: "3.9"
+
+services:
+  app:
+    image: johamchouhan/stem-ai-agent-app:1.0   # 🔥 your docker hub image
+    container_name: joham-stem-ai-agent
+
+    ports:
+      - "8000:8000"   # Local port 89 → container port 8000
+
+    environment:
+      - OPENAI_API_KEY=${OPENAI_API_KEY}
+
+    volumes:
+      - ./uploads:/app/uploads
+      - ./memory.json:/app/memory.json
+
+    restart: unless-stopped

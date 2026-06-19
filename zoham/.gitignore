@@ -1,0 +1,65 @@
+# =========================
+# Python
+# =========================
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+*.sqlite3
+
+# Virtual environments
+venv/
+.env/
+.venv/
+env/
+
+# =========================
+# Environment variables (VERY IMPORTANT)
+# =========================
+.env
+
+# =========================
+# Uploads (user data)
+# =========================
+/uploads/
+
+# =========================
+# Logs
+# =========================
+*.log
+
+# =========================
+# OS files
+# =========================
+.DS_Store
+Thumbs.db
+
+# =========================
+# IDE / Editor
+# =========================
+.vscode/
+.idea/
+
+# =========================
+# Build / cache
+# =========================
+dist/
+build/
+*.egg-info/
+
+# =========================
+# Jupyter (if used later)
+# =========================
+.ipynb_checkpoints/
+
+# =========================
+# LangSmith / temp traces (optional)
+# =========================
+.langsmith/
+
+# =========================
+# Temporary files
+# =========================
+*.tmp
+*.temp
+memory.json

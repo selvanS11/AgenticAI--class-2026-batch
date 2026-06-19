@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Video Creation Agent</title>
+    <link rel="stylesheet" href="/static/styles.css" />
+  </head>
+  <body>
+    <div class="container">
+      <h1>Video Creation Agent</h1>
+
+      <section class="card">
+        <h2>1) Input</h2>
+        <label>Main content</label>
+        <textarea id="content" rows="6" placeholder="Paste your narration/story/explanation..."></textarea>
+
+        <label>Prompt / style</label>
+        <textarea id="prompt" rows="3" placeholder="e.g., educational, calm tone, minimal style..."></textarea>
+
+        <label>Attachments (optional)</label>
+        <div class="muted" style="margin-top:-6px;margin-bottom:8px">
+          You can upload: photos (jpg/png/webp) and optionally a music file (mp3/wav/m4a/aac/ogg/flac).
+        </div>
+        <input id="attachments" type="file" multiple accept="image/*,audio/*,.pdf,.docx,.txt" />
+
+        <button id="btnCreatePlan">Send → Create Plan</button>
+        <div id="inputError" class="error"></div>
+      </section>
+
+      <section class="card" id="planCard" style="display:none">
+        <h2>2) Plan</h2>
+        <pre id="planText"></pre>
+
+        <div class="row">
+          <button id="btnEditPlan">Edit</button>
+          <button id="btnConfirmPlan">Confirm</button>
+        </div>
+
+        <div id="editPlanArea" style="display:none">
+          <label>Edit Plan JSON</label>
+          <textarea id="planJson" rows="10"></textarea>
+          <button id="btnSavePlan">Save Plan</button>
+        </div>
+      </section>
+
+      <section class="card" id="configCard" style="display:none">
+        <h2>3) Audio + Duration</h2>
+
+        <label>Audio type</label>
+        <select id="audioType">
+          <option value="single">Single Person (female voice)</option>
+          <option value="two">Two Persons (male+female alternating)</option>
+        </select>
+
+        <label>Duration (minutes)</label>
+        <select id="duration"></select>
+
+        <label style="margin-top:10px">
+          <input id="enableMusic" type="checkbox" checked /> Background music
+        </label>
+
+        <label style="margin-top:10px">
+          <input id="fastMode" type="checkbox" /> Fast mode (faster draft: skip OpenAI images)
+        </label>
+
+        <button id="btnConfigure">Continue</button>
+      </section>
+
+      <section class="card" id="generateCard" style="display:none">
+        <h2>4) Generate Video</h2>
+        <button id="btnGenerate">Generate</button>
+        <div id="genStatus" class="muted"></div>
+        <div id="genError" class="error"></div>
+        <div id="downloadArea" style="display:none">
+          <a id="downloadLink" href="#">Download Video</a>
+          <button id="btnPlay" type="button">Play</button>
+        </div>
+        <div id="playerArea" style="display:none">
+          <video id="videoPlayer" controls></video>
+        </div>
+
+        <h3>5) Edit feedback</h3>
+        <textarea id="feedback" rows="3" placeholder="Describe what to fix (audio timing, images, narration, etc.)"></textarea>
+        <button id="btnFeedback">Send feedback (re-plan)</button>
+      </section>
+    </div>
+
+    <script src="/static/app.js"></script>
+  </body>
+</html>

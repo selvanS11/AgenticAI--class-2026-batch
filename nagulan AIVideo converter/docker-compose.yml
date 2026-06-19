@@ -1,0 +1,28 @@
+services:
+  video-creation-agent:
+    build: .
+    image: video-creation-agent:local
+    ports:
+      - "9000:9000"
+    environment:
+      PORT: "9000"
+      OUTPUT_DIR: "outputs"
+      IMAGEIO_FFMPEG_EXE: "/usr/bin/ffmpeg"
+
+      # Optional OpenAI integration. Define these in a local .env file
+      # (docker compose will substitute them automatically).
+      OPENAI_API_KEY: ${OPENAI_API_KEY:-}
+      USE_OPENAI_PLANNER: ${USE_OPENAI_PLANNER:-false}
+      USE_OPENAI_TTS: ${USE_OPENAI_TTS:-false}
+      USE_OPENAI_IMAGES: ${USE_OPENAI_IMAGES:-false}
+
+      OPENAI_PLANNER_MODEL: ${OPENAI_PLANNER_MODEL:-gpt-4o-mini}
+      OPENAI_TTS_MODEL: ${OPENAI_TTS_MODEL:-gpt-4o-mini-tts}
+      OPENAI_IMAGE_MODEL: ${OPENAI_IMAGE_MODEL:-dall-e-3}
+
+      # Background music defaults (can be overridden)
+      ENABLE_BACKGROUND_MUSIC: ${ENABLE_BACKGROUND_MUSIC:-true}
+      MUSIC_VOLUME: ${MUSIC_VOLUME:-0.55}
+      MUSIC_STYLE: ${MUSIC_STYLE:-cinematic}
+    volumes:
+      - ./outputs:/app/outputs

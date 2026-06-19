@@ -1,0 +1,43 @@
+.env
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+node_modules/
+dist/
+.DS_Store
+
+# Local diagnostics / temporary artifacts
+server.log
+server.out.log
+server.err.log
+server*.log
+smoke_test*.log
+tmp*.txt
+tmp*.html
+diag*.txt
+netstat*.txt
+curl_headers_*.txt
+pyprocs.csv
+
+# Windows/Powershell helper artifacts
+uvicorn_pid.txt
+uvicorn_procs.txt
+pid*.txt
+port*.txt
+run_status.txt
+run_server_out*.txt
+stop_status.txt
+stop_out*.txt
+health_check.txt
+verify_import.txt
+kill_uvicorn.txt
+server_tail.txt
+videoTEMP*.mp4
+
+# Generated runtime outputs
+outputs/
+
+# Runtime (server logs, pid/status)
+.runtime/
